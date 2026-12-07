@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import InventoryView from './views/InventoryView';
+import MovementsView from './views/MovementsView';
+import DeliveriesView from './views/DeliveriesView';
 // ...
 import { LayoutDashboard, ArrowLeftRight, Truck } from 'lucide-react';
 
@@ -37,8 +39,8 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-1 overflow-y-auto">
         {currentView === 'inventory' && <InventoryView />}
-        {currentView === 'movements' && <div className="p-6"><h1 className="text-2xl font-bold">Vista de Movimientos (Día 2)</h1></div>}
-        {currentView === 'deliveries' && <div className="p-6"><h1 className="text-2xl font-bold">Vista de Entregas (Día 2)</h1></div>}
+        {currentView === 'movements' && <MovementsView />}
+        {currentView === 'deliveries' && <DeliveriesView />}
       </main>
     </div>
   );
