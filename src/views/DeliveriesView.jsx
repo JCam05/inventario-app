@@ -1,7 +1,11 @@
 import { useStore } from '../store/useStore';
+import DeliveryModal from '../components/DeliveryModal';
+import { Plus } from 'lucide-react';
+import { useState } from 'react';
 
 export default function DeliveriesView() {
   const { deliveries, products , updateDeliveryStatus } = useStore();
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const getStatusBadge = (estado) => {
     switch (estado) {
@@ -25,7 +29,11 @@ export default function DeliveriesView() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Entregas y Despachos</h1>
+      <div className="flex justify-between items-center mb-6"> </div>
+       <h1 className="text-2xl font-bold text-gray-800 mb-6">Entregas y Despachos</h1>
+       <button onClick={() => setIsModalOpen(true)} className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition-colors">
+          <Plus size={18} /> Nueva Entrega
+        </button>
       
       <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
         <table className="w-full text-left border-collapse">
@@ -69,6 +77,7 @@ export default function DeliveriesView() {
             ))}
           </tbody>
         </table>
+        <DeliveryModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       </div>
     </div>
   );

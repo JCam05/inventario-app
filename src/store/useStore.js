@@ -66,8 +66,34 @@ export const useStore = create(persist((set, get) => ({
     set({ products: newProducts, movements: [newMovement, ...movements] });
   },
 
+    // Función para agregar un producto nuevo
+  addProduct: (newProduct) => {
+    const { products } = get();
+    const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+    const productToAdd = {
+      id: newId,
+      stock: 0,
+      ...newProduct
+    };
+    set({ products: [...products, productToAdd] });
+  },
+
+  // Función para crear una entrega nueva
+  addDelivery: (newDelivery) => {
+    const { deliveries } = get();
+    const newId = deliveries.length > 0 ? Math.max(...deliveries.map(d => d.id)) + 1 : 1;
+    const deliveryToAdd = {
+      id: newId,
+      folio: `F-00${newId}`, 
+      estado: 'Pendiente', 
+      fecha: new Date().toISOString().split('T')[0], 
+      ...newDelivery
+    };
+    set({ deliveries: [...deliveries, deliveryToAdd] });
+  },
+
   // Función para cambiar estado de entrega (y descontar stock)
-  updateDeliveryStatus: (deliveryId, newStatus) => {
+    updateDeliveryStatus: (deliveryId, newStatus) => {
     const { deliveries, products } = get();
     const deliveryIndex = deliveries.findIndex(d => d.id === deliveryId);
     if (deliveryIndex === -1) return;
@@ -75,20 +101,43 @@ export const useStore = create(persist((set, get) => ({
     const delivery = deliveries[deliveryIndex];
     const oldStatus = delivery.estado;
     
-    // Si pasa a "En ruta" o "Entregado" y antes no lo estaba, descontamos stock
-    if ((newStatus === 'En ruta' || newStatus === 'Entregado') && (oldStatus === 'Pendiente')) {
-      const newProducts = [...products];
+    if (oldStatus === newStatus) return;
+
+    const newProducts = [...products];
+    let stockChanged = false;
+    
+    const isNewStatusDiscount = (newStatus === 'En ruta' || newStatus === 'Entregado');
+    const isOldStatusDiscount = (oldStatus === 'En ruta' || oldStatus === 'Entregado');
+
+    if (isNewStatusDiscount && !isOldStatusDiscount) {
+      // Descontar stock
       delivery.productos.forEach(item => {
         const pIndex = newProducts.findIndex(p => p.id === item.productId);
-        if (pIndex !== -1) newProducts[pIndex].stock -= item.cantidad;
+        if (pIndex !== -1) {
+          newProducts[pIndex].stock -= item.cantidad;
+          stockChanged = true;
+        }
       });
-      set({ products: newProducts });
+    } else if (!isNewStatusDiscount && isOldStatusDiscount) {
+      // Devolver stock (revertir)
+      delivery.productos.forEach(item => {
+        const pIndex = newProducts.findIndex(p => p.id === item.productId);
+        if (pIndex !== -1) {
+          newProducts[pIndex].stock += item.cantidad;
+          stockChanged = true;
+        }
+      });
     }
 
     const newDeliveries = [...deliveries];
     newDeliveries[deliveryIndex].estado = newStatus;
-    set({ deliveries: newDeliveries });
-  }
+
+    if (stockChanged) {
+      set({ products: newProducts, deliveries: newDeliveries });
+    } else {
+      set({ deliveries: newDeliveries });
+    }
+  },
 })),
 {
   name: 'inventario-storage',

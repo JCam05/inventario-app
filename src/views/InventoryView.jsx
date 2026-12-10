@@ -3,9 +3,12 @@ import KpiCards from '../components/KpiCards';
 import ProductTable from '../components/ProductTable';
 import { useStore } from '../store/useStore';
 import { X, ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import ProductModal from '../components/ProductModal';
+import { Plus } from 'lucide-react';
 
 export default function InventoryView() {
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { movements } = useStore();
 
   // Filtrar movimientos del producto seleccionado
@@ -15,10 +18,15 @@ export default function InventoryView() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto relative h-screen overflow-hidden">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Inventario y Stock</h1>
-      
+      <div className="flex justify-between items-center mb-6"></div>
+       <h1 className="text-2xl font-bold text-gray-800 mb-6">Inventario y Stock</h1>
+       <button onClick={() => setIsModalOpen(true)} className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition-colors">
+          <Plus size={18} /> Nuevo Producto
+        </button>
+
       <KpiCards />
       <ProductTable onSelectProduct={setSelectedProduct} />
+      <ProductModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
       {/* Panel Lateral (Drawer) */}
       {selectedProduct && (
