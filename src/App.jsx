@@ -2,11 +2,17 @@ import { useState } from 'react';
 import InventoryView from './views/InventoryView';
 import MovementsView from './views/MovementsView';
 import DeliveriesView from './views/DeliveriesView';
-// ...
-import { LayoutDashboard, ArrowLeftRight, Truck } from 'lucide-react';
+import LoginView from './views/LoginView';
+import { useStore } from './store/useStore';
+import { LayoutDashboard, ArrowLeftRight, Truck, LogOut } from 'lucide-react';
 
 export default function App() {
   const [currentView, setCurrentView] = useState('inventory');
+  const { isAuthenticated, logout } = useStore();
+
+  if (!isAuthenticated) {
+    return <LoginView />;
+  }
 
   const navItems = [
     { id: 'inventory', label: 'Inventario', icon: <LayoutDashboard size={20} /> },
@@ -34,6 +40,14 @@ export default function App() {
             </button>
           ))}
         </nav>
+
+        <div className="p-4 border-t">
+          <button 
+            onClick={logout}
+            className="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium">
+            <LogOut size={20} /> Cerrar Sesión
+          </button>
+        </div>
       </aside>
 
       {/* Main Content */}

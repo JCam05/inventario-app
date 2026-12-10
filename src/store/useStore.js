@@ -26,6 +26,18 @@ const initialDeliveries = [
 ];
 
 export const useStore = create(persist((set, get) => ({
+  
+  isAuthenticated: false,
+      login: (username, password) => {
+        //Credenciales simuladas
+        if (username === 'admin' && password === '1234') {
+          set({ isAuthenticated: true });
+          return true;
+        }
+        return false;
+      },
+      logout: () => set({ isAuthenticated: false }),
+
   products: initialProducts,
   deliveries: initialDeliveries,
   movements: [], // Historial
