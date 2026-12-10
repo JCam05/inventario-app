@@ -77,7 +77,7 @@ export default function MovementsView() {
                 onClick={() => setTipo('Ajuste')}
                 className={`flex-1 py-2 px-4 rounded-lg flex items-center justify-center gap-2 border ${tipo === 'Ajuste' ? 'bg-red-50 border-red-500 text-red-700' : 'bg-white border-gray-300 text-gray-600'}`}
               >
-                <ArrowUpRight size={18} /> Ajuste/Merma
+                <ArrowUpRight size={18} /> Ajuste
               </button>
             </div>
           </div>

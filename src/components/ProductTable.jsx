@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../store/useStore';
+import { Search, X } from 'lucide-react';
 
 export default function ProductTable({ onSelectProduct }) {
   const { products } = useStore();
@@ -22,14 +23,29 @@ export default function ProductTable({ onSelectProduct }) {
     <div className="bg-white rounded-xl shadow-sm overflow-hidden">
       {/* Controles */}
       <div className="p-4 border-b flex flex-col md:flex-row gap-4 justify-between items-center">
-        <input 
-          type="text" 
-          placeholder="Buscar por nombre o SKU..." 
-          className="w-full md:w-1/2 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <label className="flex items-center gap-2 cursor-pointer">
+        
+        <div className="relative w-full md:w-1/2">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <Search size={18} className="text-gray-400" />
+          </div>
+          <input 
+            type="text" 
+            placeholder="Buscar por nombre o SKU..." 
+            className="w-full pl-10 pr-10 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          {search && (
+            <button 
+              onClick={() => setSearch('')}
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+
+        <label className="flex items-center gap-2 cursor-pointer whitespace-nowrap">
           <input 
             type="checkbox" 
             checked={showLowStock} 
@@ -57,7 +73,13 @@ export default function ProductTable({ onSelectProduct }) {
             {filteredProducts.length === 0 ? (
               <tr>
                 <td colSpan="6" className="p-8 text-center text-gray-500">
-                  No se encontraron productos. <button onClick={() => {setSearch(''); setShowLowStock(false)}} className="text-blue-600 underline">Limpiar filtros</button>
+                  No se encontraron productos. 
+                  <button 
+                    onClick={() => {setSearch(''); setShowLowStock(false)}} 
+                    className="ml-2 text-blue-600 font-semibold hover:underline"
+                  >
+                    Limpiar filtros
+                  </button>
                 </td>
               </tr>
             ) : (

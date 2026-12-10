@@ -19,7 +19,7 @@ export default function App() {
       {/* Sidebar */}
       <aside className="w-64 bg-white shadow-md hidden md:flex flex-col">
         <div className="p-6 border-b">
-          <h1 className="text-xl font-bold text-blue-600">StockMaster</h1>
+          <h1 className="text-xl font-bold text-blue-600">StockManager</h1>
         </div>
         <nav className="p-4 flex-1 space-y-2">
           {navItems.map(item => (

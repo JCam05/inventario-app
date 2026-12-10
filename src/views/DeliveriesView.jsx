@@ -1,7 +1,7 @@
 import { useStore } from '../store/useStore';
 
 export default function DeliveriesView() {
-  const { deliveries, updateDeliveryStatus } = useStore();
+  const { deliveries, products , updateDeliveryStatus } = useStore();
 
   const getStatusBadge = (estado) => {
     switch (estado) {
@@ -47,7 +47,8 @@ export default function DeliveriesView() {
                 </td>
                 <td className="p-3 text-sm text-gray-600">
                   {d.productos.map((item, idx) => {
-                    return <div key={idx}>ID: {item.productId} (x{item.cantidad})</div>;
+                    const product = products.find(p => p.id === item.productId);
+                    return <div key={idx}>{product ? product.nombre : 'Producto desconocido'} (x{item.cantidad}) </div>
                   })}
                 </td>
                 <td className="p-3 text-sm text-gray-600">{d.fecha}</td>

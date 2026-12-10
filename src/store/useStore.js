@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 // Datos iniciales (Mock)
 const initialProducts = [
@@ -24,7 +25,7 @@ const initialDeliveries = [
   { id: 5, folio: 'F-005', cliente: 'Comprador C', productos: [{ productId: 7, cantidad: 1 }], fecha: '2026-10-27', estado: 'Pendiente'},
 ];
 
-export const useStore = create((set, get) => ({
+export const useStore = create(persist((set, get) => ({
   products: initialProducts,
   deliveries: initialDeliveries,
   movements: [], // Historial
@@ -88,4 +89,8 @@ export const useStore = create((set, get) => ({
     newDeliveries[deliveryIndex].estado = newStatus;
     set({ deliveries: newDeliveries });
   }
-}));
+})),
+{
+  name: 'inventario-storage',
+}
+);
