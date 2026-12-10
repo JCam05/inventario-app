@@ -86,7 +86,7 @@ export const useStore = create(persist((set, get) => ({
       id: newId,
       folio: `F-00${newId}`, 
       estado: 'Pendiente', 
-      fecha: new Date().toISOString().split('T')[0], 
+      fecha: newDelivery.fecha || new Date().toISOString().split('T')[0], 
       ...newDelivery
     };
     set({ deliveries: [...deliveries, deliveryToAdd] });

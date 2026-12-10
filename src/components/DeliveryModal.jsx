@@ -5,6 +5,7 @@ import { useStore } from '../store/useStore';
 export default function DeliveryModal({ isOpen, onClose }) {
   const { products, addDelivery } = useStore();
   const [cliente, setCliente] = useState('');
+  const [fecha, setFecha] = useState(new Date().toISOString().split('T')[0]);
   const [items, setItems] = useState([{ productId: '', cantidad: 1 }]);
 
   if (!isOpen) return null;
@@ -26,8 +27,9 @@ export default function DeliveryModal({ isOpen, onClose }) {
 
     if (formattedItems.length === 0) return alert('Agrega al menos un producto válido');
 
-    addDelivery({ cliente, productos: formattedItems });
+    addDelivery({ cliente, productos: formattedItems, fecha });
     setCliente('');
+    setFecha(new Date().toISOString().split('T')[0]);
     setItems([{ productId: '', cantidad: 1 }]);
     onClose();
   };
@@ -44,6 +46,17 @@ export default function DeliveryModal({ isOpen, onClose }) {
             <label className="block text-sm font-medium mb-1">Cliente / Empresa</label>
             <input required type="text" className="w-full p-2 border rounded" value={cliente} onChange={e => setCliente(e.target.value)} />
           </div>
+
+           <div>
+            <label className="block text-sm font-medium mb-1">Fecha Programada de Entrega</label>
+            <input 
+              required 
+              type="date" 
+              className="w-full p-2 border rounded" 
+              value={fecha} 
+              onChange={e => setFecha(e.target.value)} 
+            />
+            </div>
           
           <div className="space-y-2">
             <label className="block text-sm font-medium mb-1">Productos a Entregar</label>
