@@ -2,9 +2,10 @@ import { useStore } from '../store/useStore';
 import DeliveryModal from '../components/DeliveryModal';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
+import { Trash2 } from 'lucide-react';
 
 export default function DeliveriesView() {
-  const { deliveries, products , updateDeliveryStatus } = useStore();
+  const { deliveries, products , updateDeliveryStatus, deleteDelivery } = useStore();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const getStatusBadge = (estado) => {
@@ -44,6 +45,7 @@ export default function DeliveriesView() {
               <th className="p-3 font-semibold">Fecha Programada</th>
               <th className="p-3 font-semibold">Estado Actual</th>
               <th className="p-3 font-semibold">Cambiar Estado</th>
+              <th className="p-3 font-semibold text-center">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -72,6 +74,18 @@ export default function DeliveriesView() {
                     <option value="Entregado">Entregado</option>
                     <option value="Incidencia">Incidencia</option>
                   </select>
+                </td>
+                <td className="p-3 text-center">
+                  <button onClick={() => {
+                      if(window.confirm('¿Seguro que deseas eliminar esta entrega?')) {
+                        deleteDelivery(d.id);
+                      }
+                    }}
+                    className="p-1 text-red-600 hover:bg-red-50 rounded"
+                    title="Eliminar Entrega"
+                  >
+                    <Trash2 size={16} />
+                  </button>
                 </td>
               </tr>
             ))}

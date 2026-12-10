@@ -92,6 +92,32 @@ export const useStore = create(persist((set, get) => ({
     set({ deliveries: [...deliveries, deliveryToAdd] });
   },
 
+  //Función para eliminar producto
+  deleteProduct: (id) => {
+    const { products } = get();
+    set({ products: products.filter(p => p.id !== id) });
+  },
+
+  //Función para editar producto
+  updateProduct: (id, updatedData) => {
+    const { products } = get();
+    const newProducts = products.map(p => p.id === id ? { ...p, ...updatedData } : p);
+    set({ products: newProducts });
+  },
+
+  //Función para eliminar entrega
+  deleteDelivery: (id) => {
+    const { deliveries } = get();
+    set({ deliveries: deliveries.filter(d => d.id !== id) });
+  },
+
+  //Función para editar entregas
+  updateDelivery: (id, updatedData) => {
+    const { deliveries } = get();
+    const newDeliveries = deliveries.map(d => d.id === id ? { ...d, ...updatedData } : d);
+    set({ deliveries: newDeliveries });
+  },
+
   // Función para cambiar estado de entrega (y descontar stock)
     updateDeliveryStatus: (deliveryId, newStatus) => {
     const { deliveries, products } = get();

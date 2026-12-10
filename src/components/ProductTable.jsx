@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useStore } from '../store/useStore';
-import { Search, X } from 'lucide-react';
+import { Edit, Trash2, Search, X } from 'lucide-react';
 
 export default function ProductTable({ onSelectProduct }) {
-  const { products } = useStore();
+  const { products, deleteProduct } = useStore();
   const [search, setSearch] = useState('');
   const [showLowStock, setShowLowStock] = useState(false);
 
@@ -67,6 +67,7 @@ export default function ProductTable({ onSelectProduct }) {
               <th className="p-3 font-semibold text-right">Stock Actual</th>
               <th className="p-3 font-semibold text-right">Mínimo</th>
               <th className="p-3 font-semibold">Estado</th>
+              <th className="p-3 font-semibold text-center">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -95,6 +96,33 @@ export default function ProductTable({ onSelectProduct }) {
                   <td className={`p-3 text-right font-bold ${p.stock <= p.stockMinimo ? 'text-red-600' : 'text-gray-800'}`}>{p.stock}</td>
                   <td className="p-3 text-right text-gray-500">{p.stockMinimo}</td>
                   <td className="p-3">{getStatusBadge(p)}</td>
+                  <td className="p-3 text-center">
+                    <div className="flex justify-center gap-2">
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation(); 
+                          // ...
+                          alert('Editar producto: ' + p.nombre); 
+                        }}
+                        className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                        title="Editar"
+                      >
+                        <Edit size={16} />
+                      </button>
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if(window.confirm('¿Seguro que deseas eliminar este producto?')) {
+                            deleteProduct(p.id);
+                          }
+                        }}
+                        className="p-1 text-red-600 hover:bg-red-50 rounded"
+                        title="Eliminar"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  </td>
                 </tr>
               ))
             )}
